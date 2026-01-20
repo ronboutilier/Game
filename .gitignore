@@ -1,0 +1,50 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+
+# =========================
+# Godot-specific
+# =========================
+
+# Godot editor metadata (local, regenerated)
+.godot/
+
+# Import metadata (derived from source assets)
+.import/
+
+# Godot export presets (optional: ignore if you don’t want secrets)
+export_presets.cfg
+
+# =========================
+# C# / .NET build output
+# =========================
+
+# Build artifacts
+bin/
+obj/
+
+# Rider / Visual Studio cache
+.vs/
+
+# =========================
+# JetBrains Rider
+# =========================
+
+.idea/
+
+# =========================
+# OS junk
+# =========================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Logs / temp
+# =========================
+
+*.log
+*.tmp
+
