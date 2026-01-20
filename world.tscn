@@ -1,22 +1,28 @@
-[gd_scene load_steps=4 format=3 uid="uid://cuc3r25pwe5cw"]
+[gd_scene load_steps=5 format=3 uid="uid://cuc3r25pwe5cw"]
 
 [ext_resource type="Texture2D" uid="uid://1d7eexj3bkmg" path="res://icon.svg" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://l0rknpd3rybg" path="res://PlayerController.cs" id="1_fj7yv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fj7yv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tlwt5"]
-size = Vector2(1000, 20)
+size = Vector2(10000, 20)
 
 [node name="World" type="Node2D"]
 
 [node name="Player" type="CharacterBody2D" parent="."]
 position = Vector2(100, 100)
+script = ExtResource("1_fj7yv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 shape = SubResource("RectangleShape2D_fj7yv")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player"]
 texture = ExtResource("1_f3sb7")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
 
 [node name="Floor" type="StaticBody2D" parent="."]
 
