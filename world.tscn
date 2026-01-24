@@ -53,14 +53,17 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tlwt5"]
-size = Vector2(10000, 20)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_segment"]
+size = Vector2(800, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(300, 20)
 
 [node name="World" type="Node2D"]
 position = Vector2(-11, -11)
 
 [node name="Player" type="CharacterBody2D" parent="."]
-position = Vector2(100, 100)
+position = Vector2(100, 190)
 script = ExtResource("1_fj7yv")
 AnimatedSpritePath = NodePath("AnimatedSprite2D")
 
@@ -79,8 +82,20 @@ sprite_frames = SubResource("SpriteFrames_f3sb7")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Floor" type="StaticBody2D" parent="."]
+[node name="FloorSegment1" type="StaticBody2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
-position = Vector2(500, 200)
-shape = SubResource("RectangleShape2D_tlwt5")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorSegment1"]
+position = Vector2(400, 200)
+shape = SubResource("RectangleShape2D_floor_segment")
+
+[node name="FloorSegment2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorSegment2"]
+position = Vector2(1400, 200)
+shape = SubResource("RectangleShape2D_floor_segment")
+
+[node name="Platform" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+position = Vector2(1550, 50)
+shape = SubResource("RectangleShape2D_platform")

@@ -3,12 +3,12 @@ using Godot;
 public partial class PlayerController : CharacterBody2D
 {
     // ===== Movement feel =====
-    [Export] public float MoveSpeed = 260f;
+    [Export] public float MoveSpeed = 450f;
     [Export] public float Acceleration = 2200f;
     [Export] public float Friction = 2600f;
 
     // ===== Jump feel =====
-    [Export] public float JumpVelocity = 430f;     // positive “strength”
+    [Export] public float JumpVelocity = 850f;     // positive "strength"
     [Export] public float Gravity = 1300f;
 
     // “Feels good” features
