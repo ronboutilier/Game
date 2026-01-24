@@ -24,20 +24,45 @@ public partial class PlayerController : CharacterBody2D
     private float _jumpBufferTimer;
 
     private bool _hasDoubleJumped;
+    
+    [Export] public NodePath AnimatedSpritePath;
+    private AnimatedSprite2D _anim;
+
 
     public override void _Ready()
     {
+        _anim = GetNodeOrNull<AnimatedSprite2D>(AnimatedSpritePath);
+
         GD.Print("READY: PlayerController");
     }
+    
+    private void UpdateAnimation(float xInput)
+    {
+        if (_anim == null) return;
+
+        // Flip
+        if (Mathf.Abs(xInput) > 0.01f)
+            _anim.FlipH = xInput < 0;
+
+        // Air animations
+        if (!IsOnFloor())
+        {
+            _anim.Play("jump");
+            return;
+        }
+
+        // Ground animations
+        if (Mathf.Abs(Velocity.X) > 10f) _anim.Play("run");
+        else _anim.Play("idle");
+    }
+
 
     public override void _PhysicsProcess(double delta)
     {
         float dt = (float)delta;
 
         // --- Input ---
-        float xInput =
-            Input.GetActionStrength("ui_right") -
-            Input.GetActionStrength("ui_left");
+        float xInput = Input.GetAxis("ui_left", "ui_right");
 
         bool jumpPressed = Input.IsActionJustPressed("jump");
         bool jumpReleased = Input.IsActionJustReleased("jump");
@@ -92,6 +117,9 @@ public partial class PlayerController : CharacterBody2D
             Velocity = new Vector2(Velocity.X, Velocity.Y * JumpCutMultiplier);
 
         MoveAndSlide();
+        
+        UpdateAnimation(xInput);
+
     }
 
     private void DoJump()
