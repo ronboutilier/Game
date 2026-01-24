@@ -9,6 +9,7 @@
 size = Vector2(10000, 20)
 
 [node name="World" type="Node2D"]
+position = Vector2(-11, -11)
 
 [node name="Player" type="CharacterBody2D" parent="."]
 position = Vector2(100, 100)

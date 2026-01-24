@@ -39,8 +39,8 @@ public partial class PlayerController : CharacterBody2D
             Input.GetActionStrength("ui_right") -
             Input.GetActionStrength("ui_left");
 
-        bool jumpPressed = Input.IsActionJustPressed("ui_accept");
-        bool jumpReleased = Input.IsActionJustReleased("ui_accept");
+        bool jumpPressed = Input.IsActionJustPressed("jump");
+        bool jumpReleased = Input.IsActionJustReleased("jump");
 
         // --- Timers (coyote + buffer) ---
         if (IsOnFloor())
@@ -100,4 +100,6 @@ public partial class PlayerController : CharacterBody2D
         _coyoteTimer = 0f;
         _jumpBufferTimer = 0f;
     }
+    
+
 }
