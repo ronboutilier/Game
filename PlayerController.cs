@@ -47,7 +47,10 @@ public partial class PlayerController : CharacterBody2D
         // Air animations
         if (!IsOnFloor())
         {
-            _anim.Play("jump");
+            if (Velocity.Y < 0)
+                _anim.Play("jump");
+            else
+                _anim.Play("fall");
             return;
         }
 
