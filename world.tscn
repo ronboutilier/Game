@@ -69,6 +69,7 @@ script = ExtResource("1_fj7yv")
 AnimatedSpritePath = NodePath("AnimatedSprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+visible = false
 position = Vector2(0, -45)
 shape = SubResource("RectangleShape2D_fj7yv")
 
