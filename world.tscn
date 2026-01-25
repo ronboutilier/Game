@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://cuc3r25pwe5cw"]
+[gd_scene load_steps=11 format=3 uid="uid://cuc3r25pwe5cw"]
 
 [ext_resource type="Script" uid="uid://l0rknpd3rybg" path="res://PlayerController.cs" id="1_fj7yv"]
 [ext_resource type="Script" path="res://MovingPlatform.cs" id="2_moving"]
+[ext_resource type="Script" path="res://Enemy.cs" id="3_enemy"]
 [ext_resource type="Texture2D" uid="uid://brdeadm3glsvm" path="res://assets/sprites/player/PNG/Player/Poses/player_idle.png" id="2_fj7yv"]
 [ext_resource type="Texture2D" uid="uid://07tguvwva8i" path="res://assets/sprites/player/PNG/Player/Poses/player_jump.png" id="3_aqk2v"]
 [ext_resource type="Texture2D" uid="uid://be5e8q2j6j6k" path="res://assets/sprites/player/PNG/Player/Poses/player_fall.png" id="4_fall"]
@@ -60,6 +61,9 @@ size = Vector2(800, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
 size = Vector2(300, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(40, 60)
+
 [node name="World" type="Node2D"]
 position = Vector2(-11, -11)
 
@@ -102,3 +106,17 @@ script = ExtResource("2_moving")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
 shape = SubResource("RectangleShape2D_platform")
+
+[node name="Enemy" type="CharacterBody2D" parent="."]
+position = Vector2(600, 140)
+script = ExtResource("3_enemy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy"]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="ColorRect" type="ColorRect" parent="Enemy"]
+offset_left = -20.0
+offset_top = -60.0
+offset_right = 20.0
+color = Color(1, 0, 0, 1)
